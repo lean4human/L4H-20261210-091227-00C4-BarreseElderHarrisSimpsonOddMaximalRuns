@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-091227-00C4-BarreseElderHarrisSimpsonOddMaximalRuns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A Fubini ranking on $n$ competitors is a tuple $(r_1,\\ldots,r_n)\\in\\{1,\\ldots,n\\}^n$ in which each rank is one plus the number of competitors with a strictly smaller numerical rank. A run is a maximal contiguous strictly increasing block, so a tie between adjacent entries starts a new run. The ranking is strictly flattened if the first entries of its runs are strictly increasing from left to right. Let $s(n,k)$ count these rankings with exactly $k$ runs.\n\nFor $m\\ge 1$, a Stirling permutation of order $m$ is a word with two copies of each of $1,\\ldots,m$ in which every letter between the two copies of $a$ exceeds $a$. Let $E_2(m,i)$ count these words with $i$ descents, using the A340556 convention that counts the last position as one descent in addition to the strict internal descents.\n\nIs it true that, for every integer $j\\ge 1$, the count at the largest possible number of runs at length $2j+1$ is\n$$s(2j+1,j+1)=\\sum_{i=0}^{j} E_2(j,i)\\,2^i\\,?$$\nThe odd rows of Table 2 and the cited sequence A112487 identify this extremal count. The displayed equation (2) uses $s(2j+1,j-1)$ and the Eulerian row $2j+1$. The formula above uses the corrected indices for the question posed in the prose.",
+          "title": "Strictly flattened Fubini rankings with the most runs at odd lengths (Conjecture 4.4)",
+          "value": "The identity gives a combinatorial interpretation of A112487 as the count of strictly flattened Fubini rankings of odd length with the largest possible number of runs."
+        },
+        "zh": {
+          "statement": "$n$ 名参赛者的 Fubini 排名是一个元组 $(r_1,\\ldots,r_n)\\in\\{1,\\ldots,n\\}^n$，每个名次等于名次数值严格小于它的参赛者人数加一。严格上升段是极大的连续严格递增子段，因此相邻两项相等时，后一项开启新段。如果各段首项从左到右严格递增，就称该排名为严格扁平。令 $s(n,k)$ 表示恰有 $k$ 段的这类排名数。\n\n对于 $m\\ge 1$，$m$ 阶 Stirling 排列是由 $1,\\ldots,m$ 各出现两次构成的词，且两个 $a$ 之间的每个字母都严格大于 $a$。令 $E_2(m,i)$ 表示有 $i$ 个下降位置的这类词数。按 A340556 的约定，除词中相邻两项的严格下降位置外，末位也计作一个下降位置。\n\n对每个整数 $j\\ge 1$，长度 $2j+1$ 时段数达到最大值的这类排名数是否满足\n$$s(2j+1,j+1)=\\sum_{i=0}^{j} E_2(j,i)\\,2^i\\,?$$\n表 2 的奇数行和原文引用的数列 A112487 给出了这一极值计数的对应项。印刷式 (2) 使用了 $s(2j+1,j-1)$ 和欧拉数第 $2j+1$ 行。上式更正了下标，使之对应原文文字提出的问题。",
+          "title": "奇数长度且严格上升段数最大的严格扁平 Fubini 排名（猜想 4.4）",
+          "value": "该恒等式赋予 A112487 一个组合解释，即奇数长度时严格上升段数达到最大值的严格扁平 Fubini 排名数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kenny Barrese",
+          "Jennifer Elder",
+          "Pamela E. Harris",
+          "Anthony Simpson"
+        ],
+        "locator": "arXiv:2504.06466v1, §4.1, p. 14, Conjecture 4.4 and equation (2), the paragraph introducing Table 2, and the paragraph identifying A112487. See also §6(3), pp. 17–18.",
+        "path": "README.md",
+        "prior_credit": "Barrese, Elder, Harris, and Simpson posed the odd extremal enumeration in Conjecture 4.4. The cited manuscript without an author byline, deposited in the repository of xieboyan1 on 26 November 2026, proves the corrected formula for every j ≥ 1 as a specialization of its occupied-rank refinement.",
+        "revision": "88544b01061efaf5f06cedb6458458149d2aa6a9",
+        "sha256": "996bf92a197f3c33f22fbe2b01fc4c75f16a76ec148194b848e2ee8b29becba5"
+      },
+      "state": "preparing",
+      "target_digest": "b995395ff18027de5c2e6dbb97f467a123c3cbeac8ce64f1d3cf6f57fd431d64"
+    }
+  }
 }
