@@ -24,6 +24,30 @@
           "value": "该恒等式赋予 A112487 一个组合解释，即奇数长度时严格上升段数达到最大值的严格扁平 Fubini 排名数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first rank position starts a run, ties break strict ascents, and a terminal descent is added once to a nonempty Stirling word. The j=1 count equals two and j=0 is outside the target.",
+        "correspondence": {
+          "conclusion": "The cardinality of the strict/strict rankings of length 2j+1 with j+1 runs equals the sum of E_2(j,i) times 2^i for each i from zero through j.",
+          "correspondence": "Lean indexes ranks and letters from zero, uses predecessor and successor relations on positions for the run and descent tests, and sums the complete order-j row with the same weights.",
+          "definitions": "Competition rankings allow ties and skip occupied-rank gaps by tie-class size. Strict ascent runs are maximal contiguous blocks, strict flattening orders their leaders, and the Eulerian coefficients count Stirling permutations with a terminal descent.",
+          "hypotheses": "The parameter is a positive integer encoded as a natural number j with 1 ≤ j. Ranking and word validity are conditions inside the two finite cardinalities.",
+          "reviewer": "site-review-Vn4nHSiSo9uQh9My8DqmY5Yn7fZfYETfAFYKQ4hLlG8",
+          "scope": "The source’s odd extremal equality is the sole target. Conjecture 4.3, general s(n,k), the occupied-rank refinement and the separate questions in §6 remain separately located.",
+          "source_statement": "The frozen README asks for the intended odd extremal assertion of Conjecture 4.4. Its prose and Table 2 on p. 14 identify the extremal count, and §6(3) repeats the printed formula."
+        },
+        "dependencies": "The fixed target imports Mathlib and defines both counts explicitly. The paper’s definitions and the archived convention of A340556 give the correspondence. The registered Kurkov identity is related first-kind Stirling algebra.",
+        "domains": "The target ranges over j : Nat with j ≥ 1, rankings on n competitors represented by Fin n → Fin n, and order-m Stirling words represented by Fin (2*m) → Fin m.",
+        "evidence": {
+          "audit_sha256": "086661e58021a9455821cc0819bb2c3c449f8783a268a8320904a8e669f5c1f8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3fd8099ad8c17cf933b46ebbf26c4468f711adcdd15677d0e72a53dc211415f3"
+        },
+        "nonvacuity": "For every allowed j, the rank-one entry followed by two copies of each of 2,4,...,2j realizes j+1 runs, while order-j Stirling words include the adjacent-pair word 11 22 ... jj.",
+        "preparer": "site-publication-88544b01061efaf5f06cedb6458458149d2aa6a9",
+        "reviewer": "site-review-Vn4nHSiSo9uQh9My8DqmY5Yn7fZfYETfAFYKQ4hLlG8",
+        "source_sha256": "996bf92a197f3c33f22fbe2b01fc4c75f16a76ec148194b848e2ee8b29becba5",
+        "target_digest": "b995395ff18027de5c2e6dbb97f467a123c3cbeac8ce64f1d3cf6f57fd431d64"
+      },
       "source": {
         "authors": [
           "Kenny Barrese",
@@ -37,7 +61,7 @@
         "revision": "88544b01061efaf5f06cedb6458458149d2aa6a9",
         "sha256": "996bf92a197f3c33f22fbe2b01fc4c75f16a76ec148194b848e2ee8b29becba5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b995395ff18027de5c2e6dbb97f467a123c3cbeac8ce64f1d3cf6f57fd431d64"
     }
   }

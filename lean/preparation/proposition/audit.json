@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least occupied rank is one in the manuscript and zero in Lean. When every rank is tied, the number of strictly smaller ranks at every position is zero.",
+      "clause": "competition-ranking",
+      "conclusion": "The filter cardinality is the number of competitors in preceding tie classes. Equality with the zero-based rank encodes the skipped ranks exactly.",
+      "definitions": "Sorting into tied classes gives the paper’s competition ranks. The least class ranks first and each next occupied rank advances by the size of the preceding class.",
+      "dependencies": "Finset.univ enumerates the competitors once and the strict comparison filters them. Later clauses apply the separate run and flattening filters.",
+      "hypotheses": "Each entry has a paper rank in [n] and ties are permitted. Subtracting one from each rank and position gives the two Fin n carriers.",
+      "nonvacuity": "The increasing tuple has an encoded rank of i at the zero-based position i, and the all-equal tuple of rank one is also a valid competition ranking.",
+      "quantifiers": "For each position of a length-n tuple, count all positions whose numerical rank is strictly smaller than the rank at that position.",
+      "scope_and_credit": "The competition-ranking convention appears in §1, p. 2, and the occupied ranks obtained from content are also described in Lemma 3.4, pp. 5–6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at adjacent positions creates a boundary. A strict ascent continues its current run, and the last position can begin a singleton run.",
+      "clause": "strict-ascent-runs",
+      "conclusion": "The first position satisfies the leader predicate vacuously. Every later position is a leader exactly when the next rank is at most its predecessor.",
+      "definitions": "A maximal contiguous strict ascent run starts at the first position or just after a weak decrease. This determines the run decomposition uniquely.",
+      "dependencies": "The run leader predicate uses adjacent position values and rank order. Counting its true instances counts the maximal runs.",
+      "hypotheses": "The positions are finite and consecutive in their natural-number values. The comparison is taken in the same rank order as the paper.",
+      "nonvacuity": "The ranking (1,2,2) cuts between the two equal entries and therefore has the two runs (1,2) and (2).",
+      "quantifiers": "For each position i, the definition considers each preceding position p satisfying p.val + 1 = i.val. At a positive position this predecessor is unique.",
+      "scope_and_credit": "The maximal contiguous strict runs are defined in §2, p. 4, and §4, p. 12, fixes that strict run convention for the target class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single run the comparison of distinct leaders is vacuous. Repeated rank values can occur across different runs while their leaders still increase.",
+      "clause": "strict-flattening",
+      "conclusion": "The filtered cardinality is s(n,k). Each ranking contributes once when its leaders increase strictly and their number equals k.",
+      "definitions": "Strict flattening means the sequence of run leaders is strictly increasing. Pairwise comparison of leaders in position order gives the same condition.",
+      "dependencies": "This count depends on oddFubiniIsRanking and oddFubiniIsRunLeader and uses the finite function space rather than an enumeration formula.",
+      "hypotheses": "Both positions in a compared pair must be leaders. The competition-ranking test and the requirement of exactly k leaders are conjuncts.",
+      "nonvacuity": "The ranking (1,2,2) has leaders 1 and 2. In contrast the leader values 1 and 1 of (1,3,1) fail strict flattening.",
+      "quantifiers": "Count all length-n functions that are competition rankings and check every pair of leader positions in increasing order.",
+      "scope_and_credit": "This is the strict/strict class denoted by flat runs in §2, p. 4, and §4, p. 12. The other flattening and ascent conventions define separate families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adjacent copies have no intervening letter to test. The stated domain m ≥ 1 holds at every invocation from the final proposition.",
+      "clause": "stirling-permutations",
+      "conclusion": "The multiplicity filter and the triple-position predicate together specify exactly the order-m Stirling permutations in the displayed coefficient.",
+      "definitions": "A word of length 2m over Fin m is the zero-based form of a word with two copies of each of the letters 1 through m.",
+      "dependencies": "Fin (2 * m) indexes positions and Fin m indexes letters. Shifting the indexing by one preserves the inequalities, multiplicities and relative positions.",
+      "hypotheses": "The doubled-letter test applies to each letter. The strict between-copies inequality is tested whenever the chosen positions have equal endpoint letters.",
+      "nonvacuity": "The word 1122 satisfies the multiplicity and nesting tests, while 1212 has a letter 1 between its two copies of 2.",
+      "quantifiers": "For every letter require exactly two occurrences. For all triples of positions i < p < q with equal endpoints, check the middle letter.",
+      "scope_and_credit": "The multiset and between-copies definition is stated immediately after equation (2) on p. 14. These words index the Eulerian coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal adjacent letters contribute no internal descent. The final position has no successor and is counted by the added one. The empty-word branch returns zero descents.",
+      "clause": "eulerian-statistic",
+      "conclusion": "The resulting cardinality equals E_2(m,i) with the terminal descent included, so the indexed coefficient in the weighted sum has the stated meaning.",
+      "definitions": "The statistic is the cardinality of strict internal descents plus one final descent for a nonempty word, using the cited A340556 indexing.",
+      "dependencies": "The coefficient is computed using the Stirling-word predicate and the adjacent comparison filter. The A340556 reference fixes the indexing convention.",
+      "hypotheses": "The Eulerian cardinality first requires a Stirling word and then equality of its descent count with the requested index. The target uses only m = j ≥ 1.",
+      "nonvacuity": "For order one, the word 11 has no internal descents and exactly one terminal descent, so its contribution lies at index one.",
+      "quantifiers": "For each order m and requested descent count, count each admissible word once. An internal position is counted exactly when its immediate successor is smaller.",
+      "scope_and_credit": "Conjecture 4.4 on p. 14 names A340556 and describes the Stirling-permutation statistic. The pinned problem archive records the final-position convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=1 the example is (1,2,2). When equality holds, the first j runs have length two and the final run has length one.",
+      "clause": "attained-odd-maximum",
+      "conclusion": "With k runs, length is at least 2(k−1)+1. The doubled-rank example attains j+1, which is the run count in the Lean left side.",
+      "definitions": "The maximum is taken over the number of maximal strict ascent runs and is attained by a single rank one followed by the successive doubled even ranks.",
+      "dependencies": "The maximum follows from the same run and competition-ranking definitions used in the finite count. The target can therefore use j+1 directly.",
+      "hypotheses": "Strictly increasing consecutive leaders prevent every nonfinal run from having just one entry. The last run has at least one entry.",
+      "nonvacuity": "Each even rank 2a in the witness has exactly 2a−1 smaller entries. Its repeated occurrence creates the next leader, so the witness is a valid ranking.",
+      "quantifiers": "At every positive integer j fix the length 2j+1 and consider all strictly flattened competition rankings at that length.",
+      "scope_and_credit": "The prose preceding Table 2 on p. 14 asks for the largest possible k at odd n. Table 2 records the same extremal cells in the displayed odd rows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton j=0 is outside the stated quantifier. The finite sum includes both endpoints, and at j=1 both sides are two.",
+      "clause": "weighted-equality",
+      "conclusion": "The proposition states the equality in the positive direction. Finset.range (j+1) includes indices 0 through j, and the summand is the coefficient times 2 to the power i.",
+      "definitions": "The left count uses length 2j+1 and j+1 runs. On the right E_2(j,i) is the order-j Stirling-permutation count at descent index i.",
+      "dependencies": "The frozen target expands into the finite rank and word counts and a natural-number sum. The archived written result is a later justification of the corrected equality.",
+      "hypotheses": "The sole external restriction is positivity of j. Both counting predicates enforce their own defining conditions inside the filtered cardinalities.",
+      "nonvacuity": "The extremal witness supplies eligible rankings at every j ≥ 1. Table 2 reports 2, 10, 82 and 938 at the first four in-scope odd lengths.",
+      "quantifiers": "The source asks whether the equality holds for every integer j ≥ 1. These are exactly the natural numbers satisfying 1 ≤ j in the target.",
+      "scope_and_credit": "Barrese, Elder, Harris and Simpson proposed the extremal enumeration in arXiv v1. Equation (2) and §6(3) print j−1 on the left and as upper limit, and order 2j+1 on the right. The corrected equality follows the prose, Table 2 and the cited sequences.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3fd8099ad8c17cf933b46ebbf26c4468f711adcdd15677d0e72a53dc211415f3",
+  "repository": "lean4human/L4H-20261210-091227-00C4-BarreseElderHarrisSimpsonOddMaximalRuns",
+  "reviewer_operation": "site-review-Vn4nHSiSo9uQh9My8DqmY5Yn7fZfYETfAFYKQ4hLlG8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses account for the complete frozen assertion and its definitions. I checked the original ranking and run definitions in §§1–2 and §4, and the odd extremal prose, Table 2, equation (2) and coefficient description in §4.1. The registered positive equality uses the attained maximum j+1, the order-j Eulerian row and the entire index interval 0 through j for each j ≥ 1. The formula repeated in §6(3) has three printed index differences that are recorded in this audit. The other questions on total counts, general distributions and given content are separately located.",
+  "source_digest": "996bf92a197f3c33f22fbe2b01fc4c75f16a76ec148194b848e2ee8b29becba5",
+  "target_id": "proposition"
+}

@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A Fubini ranking on $n$ competitors is a tuple $(r_1,\\ldots,r_n)\\in\\{1,\\ldots,n\\}^n$ in which each rank is one plus the number of competitors with a strictly smaller numerical rank.",
+      "id": "competition-ranking",
+      "lean_fragment": "def oddFubiniIsRanking {n : ℕ} (ranking : Fin n → Fin n) : Prop :=\n  ∀ i : Fin n,\n    (ranking i).val = (Finset.univ.filter fun p : Fin n => ranking p < ranking i).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A run is a maximal contiguous strictly increasing block, so a tie between adjacent entries starts a new run.",
+      "id": "strict-ascent-runs",
+      "lean_fragment": "def oddFubiniIsRunLeader {n : ℕ} (ranking : Fin n → Fin n) (i : Fin n) : Prop :=\n  ∀ p : Fin n, p.val + 1 = i.val → ranking i ≤ ranking p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ranking is strictly flattened if the first entries of its runs are strictly increasing from left to right. Let $s(n,k)$ count these rankings with exactly $k$ runs.",
+      "id": "strict-flattening",
+      "lean_fragment": "noncomputable def oddFubiniStrictCount (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun ranking : Fin n → Fin n =>\n    oddFubiniIsRanking ranking ∧\n    (∀ i j : Fin n, i < j →\n      oddFubiniIsRunLeader ranking i → oddFubiniIsRunLeader ranking j →\n      ranking i < ranking j) ∧\n    (Finset.univ.filter (oddFubiniIsRunLeader ranking)).card = k).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\ge 1$, a Stirling permutation of order $m$ is a word with two copies of each of $1,\\ldots,m$ in which every letter between the two copies of $a$ exceeds $a$.",
+      "id": "stirling-permutations",
+      "lean_fragment": "def oddFubiniIsStirlingWord {m : ℕ} (word : Fin (2 * m) → Fin m) : Prop :=\n  (∀ a : Fin m, (Finset.univ.filter fun i : Fin (2 * m) => word i = a).card = 2) ∧\n  (∀ i p q : Fin (2 * m), i < p → p < q → word i = word q → word i < word p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $E_2(m,i)$ count these words with $i$ descents, using the A340556 convention that counts the last position as one descent in addition to the strict internal descents.",
+      "id": "eulerian-statistic",
+      "lean_fragment": "noncomputable def oddFubiniStirlingDescents {m : ℕ} (word : Fin (2 * m) → Fin m) : ℕ := by\n  classical\n  exact (if m = 0 then 0 else 1) +\n    (Finset.univ.filter fun i : Fin (2 * m) =>\n      ∃ p : Fin (2 * m), i.val + 1 = p.val ∧ word p < word i).card\n\nnoncomputable def oddFubiniSecondOrderEulerian (m d : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun word : Fin (2 * m) → Fin m =>\n    oddFubiniIsStirlingWord word ∧ oddFubiniStirlingDescents word = d).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each run except the last has at least two entries, since consecutive run leaders increase strictly. Thus a strictly flattened ranking of length $2j+1$ has at most $j+1$ runs. This bound is attained by writing $1$, followed in order by two copies of each of $2,4,\\ldots,2j$.",
+      "id": "attained-odd-maximum",
+      "lean_fragment": "oddFubiniStrictCount (2 * j + 1) (j + 1) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that, for every integer $j\\ge 1$, the count at the largest possible number of runs at length $2j+1$ is\n$$s(2j+1,j+1)=\\sum_{i=0}^{j} E_2(j,i)\\,2^i\\,?$$",
+      "id": "weighted-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ j : ℕ, 1 ≤ j →\n    oddFubiniStrictCount (2 * j + 1) (j + 1) =\n      Finset.sum (Finset.range (j + 1)) (fun i => oddFubiniSecondOrderEulerian j i * 2 ^ i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-88544b01061efaf5f06cedb6458458149d2aa6a9",
+  "reading": {
+    "en": {
+      "contribution": "The target counts competition rankings with the largest possible number of strict ascent runs at each odd length and compares the count with a weighted row of second-order Eulerian numbers. It uses the indices corresponding to the extremal entries.",
+      "credit": "Kenny Barrese, Jennifer Elder, Pamela E. Harris and Anthony Simpson posed the odd extremal enumeration in 2025. The fixed problem archive records a later written proof from the anonymous-byline manuscript deposited in the repository of the GitHub account xieboyan1.",
+      "motivation": "At each displayed odd length, the last nonzero entry of Table 2 in Enumerating Flat Fubini Rankings is the extremal run count. Conjecture 4.4 asks for its uniform enumeration and identifies the resulting sequence as A112487.",
+      "statement": "A Fubini ranking on $n$ competitors is a tuple $(r_1,\\ldots,r_n)\\in\\{1,\\ldots,n\\}^n$ in which each rank is one plus the number of competitors with a strictly smaller numerical rank. A run is a maximal contiguous strictly increasing block, so a tie between adjacent entries starts a new run. The ranking is strictly flattened if the first entries of its runs are strictly increasing from left to right. Let $s(n,k)$ count these rankings with exactly $k$ runs.\n\nFor $m\\ge 1$, a Stirling permutation of order $m$ is a word with two copies of each of $1,\\ldots,m$ in which every letter between the two copies of $a$ exceeds $a$. Let $E_2(m,i)$ count these words with $i$ descents, using the A340556 convention that counts the last position as one descent in addition to the strict internal descents.\n\nIs it true that, for every integer $j\\ge 1$, the count at the largest possible number of runs at length $2j+1$ is\n$$s(2j+1,j+1)=\\sum_{i=0}^{j} E_2(j,i)\\,2^i\\,?$$\nThe odd rows of Table 2 and the cited sequence A112487 identify this extremal count. The displayed equation (2) uses $s(2j+1,j-1)$ and the Eulerian row $2j+1$. The formula above uses the corrected indices for the question posed in the prose.",
+      "title": "Strictly flattened Fubini rankings with the most runs at odd lengths (Conjecture 4.4)"
+    },
+    "zh": {
+      "contribution": "目标对每个奇数长度计数严格上升段数达到上界的严格扁平竞赛排名，并将其与一行二阶欧拉数的二次幂加权和比较。下标采用原文文字和表 2 所对应的极值范围。",
+      "credit": "Kenny Barrese、Jennifer Elder、Pamela E. Harris 和 Anthony Simpson 于 2025 年提出奇数极值枚举。固定档案记录了随后存于 GitHub 账号 xieboyan1 仓库的无署名手稿中的书面解答。",
+      "motivation": "论文表 2 的每个奇数行都给出了最大段数处的最后一个非零项。猜想 4.4 提出统一枚举该项，并指出对应数列为 A112487。",
+      "statement": "$n$ 名参赛者的 Fubini 排名是一个元组 $(r_1,\\ldots,r_n)\\in\\{1,\\ldots,n\\}^n$，每个名次等于名次数值严格小于它的参赛者人数加一。严格上升段是极大的连续严格递增子段，因此相邻两项相等时，后一项开启新段。如果各段首项从左到右严格递增，就称该排名为严格扁平。令 $s(n,k)$ 表示恰有 $k$ 段的这类排名数。\n\n对于 $m\\ge 1$，$m$ 阶 Stirling 排列是由 $1,\\ldots,m$ 各出现两次构成的词，且两个 $a$ 之间的每个字母都严格大于 $a$。令 $E_2(m,i)$ 表示有 $i$ 个下降位置的这类词数。按 A340556 的约定，除词中相邻两项的严格下降位置外，末位也计作一个下降位置。\n\n对每个整数 $j\\ge 1$，长度 $2j+1$ 时段数达到最大值的这类排名数是否满足\n$$s(2j+1,j+1)=\\sum_{i=0}^{j} E_2(j,i)\\,2^i\\,?$$\n表 2 的奇数行和原文引用的数列 A112487 给出了这一极值计数的对应项。印刷式 (2) 使用了 $s(2j+1,j-1)$ 和欧拉数第 $2j+1$ 行。上式更正了下标，使之对应原文文字提出的问题。",
+      "title": "奇数长度且严格上升段数最大的严格扁平 Fubini 排名（猜想 4.4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-091227-00C4-BarreseElderHarrisSimpsonOddMaximalRuns",
+  "review_scope": {
+    "boundary_cases": "The first rank position starts a run, ties break strict ascents, and a terminal descent is added once to a nonempty Stirling word. The j=1 count equals two and j=0 is outside the target.",
+    "correspondence": {
+      "conclusion": "The cardinality of the strict/strict rankings of length 2j+1 with j+1 runs equals the sum of E_2(j,i) times 2^i for each i from zero through j.",
+      "correspondence": "Lean indexes ranks and letters from zero, uses predecessor and successor relations on positions for the run and descent tests, and sums the complete order-j row with the same weights.",
+      "definitions": "Competition rankings allow ties and skip occupied-rank gaps by tie-class size. Strict ascent runs are maximal contiguous blocks, strict flattening orders their leaders, and the Eulerian coefficients count Stirling permutations with a terminal descent.",
+      "hypotheses": "The parameter is a positive integer encoded as a natural number j with 1 ≤ j. Ranking and word validity are conditions inside the two finite cardinalities.",
+      "reviewer": "site-review-Vn4nHSiSo9uQh9My8DqmY5Yn7fZfYETfAFYKQ4hLlG8",
+      "scope": "The source’s odd extremal equality is the sole target. Conjecture 4.3, general s(n,k), the occupied-rank refinement and the separate questions in §6 remain separately located.",
+      "source_statement": "The frozen README asks for the intended odd extremal assertion of Conjecture 4.4. Its prose and Table 2 on p. 14 identify the extremal count, and §6(3) repeats the printed formula."
+    },
+    "dependencies": "The fixed target imports Mathlib and defines both counts explicitly. The paper’s definitions and the archived convention of A340556 give the correspondence. The registered Kurkov identity is related first-kind Stirling algebra.",
+    "domains": "The target ranges over j : Nat with j ≥ 1, rankings on n competitors represented by Fin n → Fin n, and order-m Stirling words represented by Fin (2*m) → Fin m.",
+    "nonvacuity": "For every allowed j, the rank-one entry followed by two copies of each of 2,4,...,2j realizes j+1 runs, while order-j Stirling words include the adjacent-pair word 11 22 ... jj.",
+    "preparer": "site-publication-88544b01061efaf5f06cedb6458458149d2aa6a9",
+    "reviewer": "site-review-Vn4nHSiSo9uQh9My8DqmY5Yn7fZfYETfAFYKQ4hLlG8",
+    "source_sha256": "996bf92a197f3c33f22fbe2b01fc4c75f16a76ec148194b848e2ee8b29becba5",
+    "target_digest": "b995395ff18027de5c2e6dbb97f467a123c3cbeac8ce64f1d3cf6f57fd431d64"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kenny Barrese",
+      "Jennifer Elder",
+      "Pamela E. Harris",
+      "Anthony Simpson"
+    ],
+    "locator": "arXiv:2504.06466v1, §4.1, p. 14, Conjecture 4.4 and equation (2), the paragraph introducing Table 2, and the paragraph identifying A112487. See also §6(3), pp. 17–18.",
+    "path": "README.md",
+    "prior_credit": "Barrese, Elder, Harris, and Simpson posed the odd extremal enumeration in Conjecture 4.4. The cited manuscript without an author byline, deposited in the repository of xieboyan1 on 26 November 2026, proves the corrected formula for every j ≥ 1 as a specialization of its occupied-rank refinement.",
+    "revision": "88544b01061efaf5f06cedb6458458149d2aa6a9",
+    "sha256": "996bf92a197f3c33f22fbe2b01fc4c75f16a76ec148194b848e2ee8b29becba5"
+  },
+  "source_digest": "996bf92a197f3c33f22fbe2b01fc4c75f16a76ec148194b848e2ee8b29becba5",
+  "sources": {
+    "README.md": {
+      "sha256": "996bf92a197f3c33f22fbe2b01fc4c75f16a76ec148194b848e2ee8b29becba5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef oddFubiniIsRanking {n : ℕ} (ranking : Fin n → Fin n) : Prop :=\n  ∀ i : Fin n,\n    (ranking i).val = (Finset.univ.filter fun p : Fin n => ranking p < ranking i).card\n\ndef oddFubiniIsRunLeader {n : ℕ} (ranking : Fin n → Fin n) (i : Fin n) : Prop :=\n  ∀ p : Fin n, p.val + 1 = i.val → ranking i ≤ ranking p\n\nnoncomputable def oddFubiniStrictCount (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun ranking : Fin n → Fin n =>\n    oddFubiniIsRanking ranking ∧\n    (∀ i j : Fin n, i < j →\n      oddFubiniIsRunLeader ranking i → oddFubiniIsRunLeader ranking j →\n      ranking i < ranking j) ∧\n    (Finset.univ.filter (oddFubiniIsRunLeader ranking)).card = k).card\n\ndef oddFubiniIsStirlingWord {m : ℕ} (word : Fin (2 * m) → Fin m) : Prop :=\n  (∀ a : Fin m, (Finset.univ.filter fun i : Fin (2 * m) => word i = a).card = 2) ∧\n  (∀ i p q : Fin (2 * m), i < p → p < q → word i = word q → word i < word p)\n\nnoncomputable def oddFubiniStirlingDescents {m : ℕ} (word : Fin (2 * m) → Fin m) : ℕ := by\n  classical\n  exact (if m = 0 then 0 else 1) +\n    (Finset.univ.filter fun i : Fin (2 * m) =>\n      ∃ p : Fin (2 * m), i.val + 1 = p.val ∧ word p < word i).card\n\nnoncomputable def oddFubiniSecondOrderEulerian (m d : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun word : Fin (2 * m) → Fin m =>\n    oddFubiniIsStirlingWord word ∧ oddFubiniStirlingDescents word = d).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ j : ℕ, 1 ≤ j →\n    oddFubiniStrictCount (2 * j + 1) (j + 1) =\n      Finset.sum (Finset.range (j + 1)) (fun i => oddFubiniSecondOrderEulerian j i * 2 ^ i)\n",
+    "state": "preparing",
+    "target_digest": "b995395ff18027de5c2e6dbb97f467a123c3cbeac8ce64f1d3cf6f57fd431d64"
+  },
+  "target_id": "proposition"
+}
